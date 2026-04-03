@@ -1,0 +1,36 @@
+mode = "mock"
+
+# Only used when mode="pyth"
+solana_rpc_url = "https://api.devnet.solana.com"
+
+# Redis + Postgres connection strings
+redis_url = "redis://127.0.0.1:6379"
+database_url = "postgres://postgres:postgres@127.0.0.1:5433/goquant"
+api_bind_addr = "127.0.0.1:8080"
+history_default_limit = 200
+source_circuit_breaker_threshold = 3
+source_circuit_breaker_cooldown_sec = 10
+
+update_interval_ms = 500
+per_symbol_max_consecutive_failures = 10
+
+[[symbols]]
+symbol = "BTCUSD"
+pyth_feed = "11111111111111111111111111111111"
+pyth_price_url = "http://127.0.0.1:18081/pyth/BTCUSD"
+switchboard_aggregator = ""
+switchboard_price_url = "http://127.0.0.1:18082/switchboard/BTCUSD"
+max_staleness_sec = 30
+max_confidence_bps = 200
+max_deviation_bps = 200
+
+[[symbols]]
+symbol = "ETHUSD"
+pyth_feed = "11111111111111111111111111111111"
+pyth_price_url = "http://127.0.0.1:18081/pyth/ETHUSD"
+switchboard_aggregator = ""
+switchboard_price_url = "http://127.0.0.1:18082/switchboard/ETHUSD"
+max_staleness_sec = 30
+max_confidence_bps = 200
+max_deviation_bps = 200
+

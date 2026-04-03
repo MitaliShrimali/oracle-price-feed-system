@@ -1,0 +1,158 @@
+.dash-root {
+  min-height: 100vh;
+  color: #e6edf3;
+  background: radial-gradient(circle at 20% 20%, #1d2a44 0%, #0b1220 45%);
+  padding: 24px;
+  font-family: Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dash-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.dash-header p {
+  margin: 8px 0 0;
+  color: #9db1cc;
+}
+
+.dash-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #9db1cc;
+}
+
+.dash-error {
+  border: 1px solid #7f1d1d;
+  background: #3f1313;
+  color: #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: rgba(17, 24, 39, 0.86);
+  border: 1px solid #1f2b44;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.kpi-title {
+  color: #9db1cc;
+  font-size: 13px;
+}
+
+.kpi-price {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.price-up {
+  color: #22c55e;
+}
+
+.price-down {
+  color: #ef4444;
+}
+
+.kpi-sub {
+  margin-top: 6px;
+  color: #7c93b5;
+  font-size: 13px;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.panel {
+  background: rgba(17, 24, 39, 0.88);
+  border: 1px solid #1f2b44;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  border-bottom: 1px solid #1f2b44;
+  padding: 8px 6px;
+  text-align: left;
+}
+
+th {
+  color: #9db1cc;
+  font-weight: 600;
+}
+
+.tag-good,
+.tag-bad {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.tag-good {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.tag-bad {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.event-list {
+  max-height: 360px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-item {
+  border: 1px solid #1f2b44;
+  border-radius: 8px;
+  padding: 8px;
+  background: #0b1325;
+}
+
+.event-item pre {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #9db1cc;
+  font-size: 12px;
+}

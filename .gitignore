@@ -1,0 +1,23 @@
+# Rust
+target/
+
+# Node (frontend)
+node_modules/
+
+# Env files
+.env
+.env.*
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.pid
