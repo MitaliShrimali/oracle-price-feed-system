@@ -1,171 +1,269 @@
 # 🚀 Oracle Price Feed System
 
-A high-performance oracle integration and price aggregation system designed for perpetual futures DEXs.  
-This project combines **on-chain validation** with **off-chain aggregation** to deliver reliable, manipulation-resistant price feeds suitable for production-grade trading systems.
+![Rust](https://img.shields.io/badge/Rust-Backend-orange)
+![Solana](https://img.shields.io/badge/Solana-Anchor-blueviolet)
+![Node.js](https://img.shields.io/badge/API-Node.js-green)
+![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL-blue)
+![Redis](https://img.shields.io/badge/Cache-Redis-red)
+![Docker](https://img.shields.io/badge/DevOps-Docker-blue)
+![Status](https://img.shields.io/badge/Status-Active-success)
+
+A manipulation-resistant oracle aggregation system for perpetual futures DEXs, combining Pyth and Switchboard feeds with low-latency (<500ms) price updates and real-time streaming APIs.
 
 ---
 
-## 📌 Overview
+## 🎯 Features
 
-This system ingests price data from multiple oracle sources (**Pyth** and **Switchboard**), applies consensus-based validation, and exposes both **real-time** and **historical** price data via REST APIs and WebSocket streams.
-
-### 🎯 Goals
-
-- High data integrity  
-- Low-latency access  
-- Fault tolerance under oracle failures  
-- Resistance to manipulation and outliers  
-
----
-
-## 🧱 Architecture
-
-The system is composed of three core layers:
-
-### 1️⃣ On-Chain Layer (Anchor Program)
-- Oracle validation logic  
-- Consensus enforcement rules  
-- Price integrity checks:
-  - Staleness validation  
-  - Confidence threshold checks  
-  - Exponent consistency  
-
-### 2️⃣ Off-Chain Backend (Rust)
-- Multi-source oracle ingestion  
-- Median-based aggregation with outlier filtering  
-- Redis caching for low-latency reads  
-- PostgreSQL for historical persistence  
-- Circuit breaker for unreliable sources  
-- Automatic failover handling  
-
-### 3️⃣ API Layer
-- REST APIs for querying price data  
-- WebSocket for real-time streaming  
-- Internal endpoints for mark price consumption  
+- Multi-Oracle Aggregation (Pyth + Switchboard)
+- Median-based consensus with outlier filtering
+- Low-latency architecture (<500ms updates, <50ms API)
+- Real-time streaming via WebSocket
+- REST APIs for price queries and historical data
+- Fault-tolerant system with circuit breakers
+- Redis caching + PostgreSQL persistence
 
 ---
 
-## 📦 Repository Structure
+## 🏗️ Architecture
 
-```text
-oracle_program/
-  └── oracle_integration/    # Anchor smart contract
+### 🔹 Simplified View
 
-backend/
-  ├── oracle_service/        # Rust backend service
-  └── aggregator/            # Consensus logic
+```
+Pyth ─┐
+      ├── Aggregator ───> Redis ───> API ───> Client
+Switchboard ─┘            ↓
+                      PostgreSQL
+```
 
-database/                    # Schema and migrations
-docs/                        # Technical documentation
-scripts/                     # Test and benchmark scripts
-frontend/                    # React dashboard
+### 🔹 Detailed Architecture
 
-⚙️ Tech Stack
-Rust — backend services & aggregation engine
-Anchor — Solana smart contracts
-PostgreSQL — historical data storage
-Redis — caching layer
-WebSocket + REST APIs — real-time + query interface
-Docker — local infrastructure
+👉 See full diagram: `docs/architecture.md`
 
-⚡ Quick Start
+---
 
-1️⃣ Start Infrastructure
+## 📸 Demo Preview
+
+### Dashboard
+![Dashboard](docs/images/dashboard.png)
+
+### API Response
+![API](docs/images/api.png)
+
+---
+
+## 📁 Project Structure
+
+```
+oracle-price-feed-system/
+├── oracle_program/
+├── backend/
+│   ├── aggregator/
+│   ├── oracle_service/
+│   └── api/
+├── database/
+├── docs/
+├── scripts/
+├── frontend/
+├── docker-compose.yml
+├── README.md
+```
+
+---
+
+## ⚙️ Tech Stack
+
+- Rust — backend & aggregation engine  
+- Anchor — Solana smart contracts  
+- Node.js — API layer  
+- PostgreSQL — storage  
+- Redis — caching  
+- WebSocket + REST APIs  
+- Docker — infrastructure  
+
+---
+
+## ⚡ Quick Start
+
+### 1. Start Infrastructure
+
+```bash
 docker compose up -d
+```
 
-2️⃣ Start Backend Service
+---
+
+### 2. Start Backend
+
+```bash
 cd backend/oracle_service
+```
 
-Set environment variable (Windows PowerShell)
+```powershell
 $env:ORACLE_CONFIG_PATH="$PWD\oracle_service.toml"
+```
 
-Run the service
+```bash
 cargo run
+```
 
-🌐 Backend will run on:
+---
+
+### 🌐 Server
+
+```
 http://127.0.0.1:8080
+```
 
-📡 API Endpoints
-REST APIs
-GET /oracle/price/:symbol        # Latest price
-GET /oracle/prices               # All symbols
-GET /oracle/history/:symbol      # Historical data
-GET /oracle/sources/:symbol      # Source breakdown
-GET /oracle/health               # System health
+---
 
-WebSocket
+## 📊 API Usage
+
+```bash
+curl http://127.0.0.1:8080/oracle/price/BTC
+curl http://127.0.0.1:8080/oracle/prices
+curl http://127.0.0.1:8080/oracle/history/BTC
+```
+
+---
+
+### 🔌 WebSocket
+
+```
 ws://127.0.0.1:8080/oracle/ws
+```
 
-Events
-price_update
-health_alert
-confidence_change
-large_price_move
+Events:
+- price_update  
+- health_alert  
+- confidence_change  
+- large_price_move  
 
-🧪 Testing
+---
 
-Run full integration test suite:
+## 📈 Performance Targets
 
+| Metric                  | Target        |
+|------------------------|--------------|
+| Price Update Latency   | < 500ms      |
+| API Response Time      | < 50ms       |
+| WebSocket Latency      | < 100ms      |
+| Throughput             | 10k+ req/sec |
+
+---
+
+## 🔒 Security
+
+- Multi-source oracle validation  
+- Median-based aggregation  
+- Outlier rejection  
+- Staleness checks  
+- Confidence validation  
+
+---
+
+## ⚙️ Reliability
+
+- Graceful degradation (handles oracle failures)  
+- Circuit breaker mechanism  
+- Redis caching for fast reads  
+- PostgreSQL persistence  
+
+---
+
+## 🔧 Configuration
+
+### Supported Symbols
+- BTC
+- ETH
+
+### Oracle Sources
+- Pyth Network
+- Switchboard
+
+### Config File
+
+```
+backend/oracle_service/oracle_service.toml
+```
+
+---
+
+## 🔐 Environment Variables
+
+```
+DATABASE_URL=postgres://user:password@localhost:5432/oracle
+REDIS_URL=redis://127.0.0.1:6379
+ORACLE_CONFIG_PATH=backend/oracle_service/oracle_service.toml
+```
+
+---
+
+## 🧪 Testing
+
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\run_integration_tests.ps1
+```
 
-📊 Benchmarking
+---
 
-Measure API latency:
+## 📊 Benchmarking
 
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\benchmark_oracle_api.ps1 `
   -BaseUrl "http://127.0.0.1:8080" `
   -Requests 500
+```
 
-🗄️ Database
+---
 
-The system uses PostgreSQL for historical storage.
+## 🗄️ Database
 
-Migrations
-
+```
 database/001_init_oracle_tables.sql
 database/002_backfill_compat_views.sql
+```
 
-✨ Key Features
-Multi-oracle aggregation (Pyth + Switchboard)
-Median-based consensus with outlier rejection
-Confidence-aware validation
-Staleness and exponent consistency checks
-Circuit breaker for unreliable sources
-Redis-backed low-latency reads
-Real-time streaming via WebSocket
-Historical data tracking
+---
 
-📚 Documentation
+## 🔍 Monitoring
 
-Detailed technical documentation is available in the docs/ folder:
+```
+GET /oracle/health
+```
 
-System architecture & operations
-Smart contract design & security
-Performance benchmarks
-Failover behavior
-Testnet integration report
+Tracks:
+- Oracle availability  
+- Aggregation status  
+- API health  
 
-🚀 Deployment (Overview)
+---
 
-For production deployment:
+## 📊 Demo
 
-Deploy backend on container platforms (Railway, Render, etc.)
-Use managed PostgreSQL and Redis
-Configure environment variables securely
-Expose APIs via HTTPS
-Enable real oracle integrations via configuration
+👉 Full walkthrough: `docs/DEMO.md`
 
-📝 Notes
-Default mode is mock for local testing
-Real oracle integration can be enabled via config
-System is extensible for additional symbols and data sources
+---
 
+## 📦 Deployment
 
-👨‍💻 Author
+```bash
+cargo build --release
+docker compose up -d
+docker compose logs -f
+```
 
-Built as a full-stack oracle integration system demonstrating:
+---
 
-Distributed system design
-Blockchain integration (Solana / Anchor)
-Backend engineering in Rust
-Real-time data systems
+## 💡 Why This Project?
+
+Oracle systems are critical in DeFi. Poor design can lead to:
+
+- Price manipulation  
+- Liquidation cascades  
+- Loss of funds  
+
+This project demonstrates a robust approach using:
+
+- Multi-source aggregation  
+- Strong validation  
+- Fault-tolerant design  
